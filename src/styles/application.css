@@ -1,0 +1,569 @@
+/* Operational states remain visible outside account filters and navigation. */
+.y2k-theme .y2k-notice {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 32px));
+  min-height: 44px;
+  padding: 14px 18px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--y2k-ink);
+  border-radius: 18px;
+  background: var(--y2k-panel);
+  color: var(--y2k-ink);
+  box-shadow: 0 8px 28px #00000026;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.y2k-theme .y2k-notice[data-kind="success"] {
+  border-color: var(--y2k-green);
+}
+.y2k-theme .y2k-notice[data-kind="error"] {
+  border-color: var(--y2k-red);
+}
+
+.y2k-theme .y2k-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.y2k-theme .y2k-state {
+  padding: 8px 10px;
+  border: 1px solid var(--y2k-line);
+  color: var(--y2k-muted);
+  font-size: 12px;
+}
+
+.y2k-theme .y2k-operation-region,
+.y2k-theme .y2k-queue-region {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--y2k-amber);
+  background: var(--y2k-amber-soft);
+}
+.y2k-theme .y2k-operation-region > .y2k-group-title,
+.y2k-theme .y2k-queue-region > .y2k-group-title {
+  margin-bottom: 8px;
+  color: var(--y2k-ink);
+  font-weight: 700;
+}
+.y2k-theme .y2k-operation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.y2k-theme .y2k-operation > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.y2k-theme .y2k-queue-region > .y2k-button {
+  margin: 4px 6px 4px 0;
+}
+
+.y2k-theme .y2k-management-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.y2k-theme .y2k-section-title {
+  font-size: 21px;
+  line-height: 1.4;
+}
+.y2k-theme .y2k-management-groups {
+  border-top: 1px solid var(--y2k-ink);
+}
+.y2k-theme .y2k-management-group {
+  border-bottom: 1px solid var(--y2k-line);
+}
+
+.y2k-theme .y2k-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 4px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.y2k-theme .y2k-group-toggle::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 19px;
+  font-weight: 400;
+}
+.y2k-theme .y2k-group-toggle[aria-expanded="true"]::after {
+  content: "−";
+}
+.y2k-theme .y2k-management-list {
+  display: grid;
+  padding-bottom: 10px;
+}
+
+.y2k-theme .y2k-feature,
+.y2k-theme .y2k-management-list > .y2k-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-feature:not(:disabled):hover,
+  .y2k-theme .y2k-group-toggle:hover {
+    background: var(--y2k-raised);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-feature:not(:disabled):active,
+  .y2k-theme .y2k-group-toggle:active {
+    background: var(--y2k-raised);
+  }
+}
+.y2k-theme .y2k-feature small {
+  color: var(--y2k-muted);
+  font-size: 12px;
+}
+
+.y2k-theme[data-density="compact"] .y2k-group + .y2k-group {
+  margin-top: 12px;
+}
+
+.y2k-theme .y2k-states:empty {
+  display: none;
+}
+.y2k-theme .y2k-management-groups {
+  max-width: 900px;
+}
+.y2k-theme .y2k-management-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-bottom: 16px;
+}
+.y2k-theme .y2k-feature {
+  border: 1px solid var(--y2k-line);
+  background: var(--y2k-panel);
+}
+.y2k-theme .y2k-management-heading {
+  margin-top: 28px;
+}
+
+/* About: the last menu section, always open. The version sits in a sunken
+   status pane, a newer release in a tray balloon, and the project links are
+   menu entries like the ones above. */
+.y2k-theme .y2k-about {
+  padding: 0 4px 16px;
+  border-bottom: 1px solid var(--y2k-line);
+}
+.y2k-theme .y2k-about-title {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.y2k-theme .y2k-about-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 0 4px 12px;
+  font-size: 13px;
+}
+.y2k-theme .y2k-about-version {
+  padding: 3px 10px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 3px;
+  background: var(--y2k-panel);
+  box-shadow:
+    inset 1px 1px 0 var(--y2k-shadow),
+    inset -1px -1px 0 var(--y2k-highlight);
+  color: var(--y2k-code);
+  font-family: var(--y2k-display);
+  font-weight: 700;
+}
+.y2k-theme .y2k-about-update {
+  padding: 3px 12px;
+  border: 1px solid var(--y2k-amber);
+  border-radius: 999px;
+  background: var(--y2k-amber-soft);
+  box-shadow: inset 0 1px 0 var(--y2k-highlight);
+  color: var(--y2k-amber);
+  font-weight: 700;
+  text-decoration: none;
+}
+.y2k-theme .y2k-about-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.y2k-theme .y2k-about-item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 12px; /* the menu's buttons */
+  background: var(--y2k-panel);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-about-item:hover {
+    background: var(--y2k-raised);
+  }
+  .y2k-theme .y2k-about-update:hover {
+    filter: brightness(1.05);
+    text-decoration: underline;
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-about-item:active {
+    background: var(--y2k-raised);
+  }
+  .y2k-theme .y2k-about-update:active {
+    filter: brightness(1.05);
+    text-decoration: underline;
+  }
+}
+
+/* The Start menu's bottom strip: a blue glass band under the menu with the
+   extension, installing and the session as glossy buttons on the right,
+   signing out last. */
+.y2k-theme .y2k-start-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 900px;
+  margin-block: 16px 20px;
+  padding: 8px;
+  border: 1px solid #ffffff59;
+  border-radius: 0 0 12px 12px;
+  background: var(--y2k-taskbar);
+  box-shadow: inset 0 1px 0 #ffffff4d;
+}
+.y2k-theme .y2k-start-bar:empty {
+  display: none;
+}
+.y2k-theme .y2k-start-bar:focus-visible {
+  outline: var(--y2k-focus);
+  outline-offset: 2px;
+}
+.y2k-theme .y2k-start-bar > .y2k-feature {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 8px 16px;
+  border: 1px solid #ffffff4d;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff40, #ffffff12 50%, #ffffff1f);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #ffffff66;
+}
+.y2k-theme .y2k-start-bar > .y2k-feature small {
+  color: #ffffffcc;
+}
+.y2k-theme .y2k-start-bar > .y2k-feature:disabled {
+  opacity: 0.6;
+}
+.y2k-theme .y2k-start-bar > .y2k-feature:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+/* Signing out and in, like the Start menu's power button. */
+.y2k-theme .y2k-start-bar > [data-value="logout"],
+.y2k-theme .y2k-start-bar > [data-value="login"] {
+  border-color: #b8401f;
+  background: linear-gradient(180deg, #f39a6b 0%, #d9572c 50%, #b8401f 100%);
+  text-shadow: 0 1px 1px #00000059;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-start-bar > .y2k-feature:not(:disabled):hover {
+    background: linear-gradient(180deg, #ffffff59, #ffffff26 50%, #ffffff33);
+  }
+  .y2k-theme .y2k-start-bar > [data-value="logout"]:not(:disabled):hover,
+  .y2k-theme .y2k-start-bar > [data-value="login"]:not(:disabled):hover {
+    background: linear-gradient(180deg, #f6ad85 0%, #e2683d 50%, #c44c28 100%);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-start-bar > .y2k-feature:not(:disabled):active {
+    background: linear-gradient(180deg, #ffffff59, #ffffff26 50%, #ffffff33);
+  }
+  .y2k-theme .y2k-start-bar > [data-value="logout"]:not(:disabled):active,
+  .y2k-theme .y2k-start-bar > [data-value="login"]:not(:disabled):active {
+    background: linear-gradient(180deg, #f6ad85 0%, #e2683d 50%, #c44c28 100%);
+  }
+}
+
+@media (max-width: 1080px) {
+  .y2k-theme {
+    padding: 28px 20px;
+  }
+  .y2k-theme .y2k-account-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .y2k-theme .y2k-display-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .y2k-theme {
+    padding: 16px 12px 28px;
+  }
+  .y2k-theme .y2k-topbar-inner {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 14px;
+  }
+  .y2k-theme .y2k-topbar {
+    padding: 22px 18px 0;
+  }
+  .y2k-theme .y2k-brand {
+    flex: 1 1 0;
+  }
+  .y2k-theme .y2k-topbar-actions {
+    flex: 0 0 auto;
+  }
+  .y2k-theme .y2k-meta > :last-child {
+    display: none;
+  }
+
+  .y2k-theme .y2k-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .y2k-theme .y2k-search {
+    grid-column: 1;
+  }
+  .y2k-theme .y2k-toolbar [data-action="display"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .y2k-theme .y2k-toolbar .y2k-service-filter {
+    grid-column: 1/-1;
+  }
+  .y2k-theme .y2k-account-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .y2k-theme .y2k-card {
+    padding: 16px;
+  }
+  .y2k-theme .y2k-card-header {
+    margin-bottom: 20px;
+  }
+  .y2k-theme .y2k-display-panel {
+    gap: 12px;
+    padding: 14px;
+  }
+  .y2k-theme .y2k-management-list,
+  .y2k-theme .y2k-about-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .y2k-theme .y2k-operation-region,
+  .y2k-theme .y2k-queue-region {
+    padding: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .y2k-theme {
+    padding-inline: 8px;
+  }
+  .y2k-theme .y2k-card {
+    padding-inline: 14px;
+  }
+  .y2k-theme .y2k-display-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .y2k-theme .y2k-otp-value {
+    font-size: 32px;
+  }
+  .y2k-theme .y2k-otp-value[data-digits="8"] {
+    font-size: 26px;
+  }
+  .y2k-theme .y2k-otp-value[data-digits="9"],
+  .y2k-theme .y2k-otp-value[data-digits="10"] {
+    font-size: 22px;
+  }
+  .y2k-theme .y2k-badge {
+    max-width: 13ch;
+    text-align: right;
+  }
+}
+.y2k-theme[data-reduced-motion="true"] *,
+.y2k-theme[data-reduced-motion="true"] *::before,
+.y2k-theme[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .y2k-theme *,
+  .y2k-theme *::before,
+  .y2k-theme *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .y2k-theme {
+    background-image: none;
+  }
+
+  .y2k-theme .y2k-button,
+  .y2k-theme .y2k-card,
+  .y2k-theme .y2k-menu-popover,
+  .y2k-theme .y2k-notice {
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  .y2k-theme .y2k-button[aria-expanded="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .y2k-theme .y2k-copy-code:disabled {
+    color: GrayText;
+  }
+  .y2k-theme .y2k-progress {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+  .y2k-theme .y2k-progress-fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .y2k-theme .y2k-otp-value {
+    text-shadow: none !important;
+  }
+}
+
+.y2k-theme .y2k-state,
+.y2k-theme .y2k-operation-region,
+.y2k-theme .y2k-queue-region {
+  border-radius: 14px;
+}
+.y2k-theme .y2k-management-group {
+  padding-inline: 4px;
+}
+@media (max-width: 1080px) {
+  .y2k-theme .y2k-console {
+    max-width: 840px;
+  }
+}
+@media (max-width: 680px) {
+  .y2k-theme .y2k-console {
+    border-radius: 26px;
+  }
+  .y2k-theme .y2k-topbar {
+    border-radius: 26px 26px 0 0;
+  }
+  .y2k-theme .y2k-workspace {
+    padding: 20px 18px;
+  }
+  .y2k-theme .y2k-brand {
+    gap: 12px;
+  }
+  .y2k-theme .y2k-brand-mark {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    font-size: 27px;
+  }
+  .y2k-theme .y2k-brand-mark::after {
+    inset: 13px -6px;
+    border-width: 1.5px;
+  }
+  .y2k-theme .y2k-brand-name {
+    font-size: 27px;
+  }
+  .y2k-theme .y2k-subtitle {
+    max-width: 26ch;
+    font-size: 10px;
+  }
+  .y2k-theme .y2k-topbar-actions .y2k-button {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .y2k-theme .y2k-topbar-actions .y2k-button::before {
+    display: none;
+  }
+  .y2k-theme .y2k-card-header {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .y2k-theme .y2k-workspace {
+    padding-inline: 14px;
+  }
+  .y2k-theme .y2k-topbar {
+    padding-inline: 14px;
+  }
+  .y2k-theme .y2k-brand-name {
+    font-size: 23px;
+  }
+  .y2k-theme .y2k-brand-mark {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+  .y2k-theme .y2k-brand-mark::after {
+    inset-block: 10px;
+  }
+  .y2k-theme .y2k-codes {
+    padding-inline: 10px;
+  }
+  .y2k-theme .y2k-copy-symbol {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (forced-colors: active) {
+  .y2k-theme .y2k-console,
+  .y2k-theme .y2k-topbar,
+  .y2k-theme .y2k-card,
+  .y2k-theme .y2k-codes,
+  .y2k-theme .y2k-brand-mark,
+  .y2k-theme .y2k-service-mark,
+  .y2k-theme .y2k-button {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* The whole card copies its current code. */
+.y2k-theme .y2k-card {
+  cursor: pointer;
+}

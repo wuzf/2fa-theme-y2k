@@ -1,0 +1,563 @@
+/* Millennium desktop: the app is a glossy window on a soft wallpaper, with
+   an aqua title bar, a folder explorer beside the account gadgets and a
+   glass taskbar holding the start orb. */
+.y2k-theme {
+  --y2k-wallpaper:
+    radial-gradient(ellipse 80% 60% at 18% 110%, #9fe0ff 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 90% 0%, #f6c6ea 0%, transparent 62%),
+    linear-gradient(170deg, #c9dcff 0%, #e9f1ff 45%, #d7e7fb 100%);
+  --y2k-title: linear-gradient(
+    180deg,
+    #8cc8ff 0%,
+    #4c95ec 48%,
+    #2f73d8 52%,
+    #5aa4f3 100%
+  );
+  --y2k-title-ink: #ffffff;
+  --y2k-pane: linear-gradient(180deg, #eef4ff 0%, #dbe6f7 100%);
+  --y2k-select: linear-gradient(180deg, #2e74d8 0%, #1d55b0 100%);
+  --y2k-taskbar: linear-gradient(
+    180deg,
+    #3d6fc0e6 0%,
+    #1e4a96f0 50%,
+    #163a7cf5 100%
+  );
+  --y2k-taskbar-height: 56px;
+  --y2k-explorer-top: 98px; /* the sticky title bar (86px) and a gap */
+  padding-bottom: calc(var(--y2k-taskbar-height) + 40px);
+}
+.y2k-theme[data-color-scheme="dark"] {
+  --y2k-wallpaper:
+    radial-gradient(ellipse 80% 60% at 18% 110%, #1d4f73 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 90% 0%, #4a2a52 0%, transparent 62%),
+    linear-gradient(170deg, #121a2e 0%, #18213a 45%, #10182b 100%);
+  --y2k-title: linear-gradient(
+    180deg,
+    #4d6fa8 0%,
+    #2c4a83 48%,
+    #213a6c 52%,
+    #36568f 100%
+  );
+  --y2k-pane: linear-gradient(180deg, #232a3f 0%, #1c2234 100%);
+  --y2k-select: linear-gradient(180deg, #3870bd 0%, #23518f 100%);
+  --y2k-taskbar: linear-gradient(
+    180deg,
+    #22335ae6 0%,
+    #121d38f0 50%,
+    #0b142af5 100%
+  );
+}
+.y2k-theme,
+.y2k-theme[data-texture="true"] {
+  background: var(--y2k-wallpaper);
+}
+
+/* Window. */
+.y2k-theme .y2k-console {
+  max-width: 1400px; /* the default interface's width */
+  border-radius: 14px;
+  overflow: clip;
+}
+.y2k-theme .y2k-topbar {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.y2k-theme .y2k-topbar-inner {
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--y2k-title);
+  color: var(--y2k-title-ink);
+  box-shadow:
+    inset 0 1px 0 #ffffff8c,
+    inset 0 -1px 0 #00000026;
+}
+.y2k-theme .y2k-window-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 7px;
+}
+.y2k-theme .y2k-window-dot {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #00000040;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 30%,
+    #ffffffd0 0 22%,
+    var(--y2k-dot) 48%
+  );
+  box-shadow: 0 1px 1px #00000033;
+}
+.y2k-theme .y2k-window-dot:nth-child(1) {
+  --y2k-dot: #ee5b52;
+}
+.y2k-theme .y2k-window-dot:nth-child(2) {
+  --y2k-dot: #f5be3c;
+}
+.y2k-theme .y2k-window-dot:nth-child(3) {
+  --y2k-dot: #5cc24f;
+}
+.y2k-theme .y2k-brand {
+  flex: 1 1 auto;
+  gap: 10px;
+}
+.y2k-theme .y2k-brand-mark {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+}
+.y2k-theme .y2k-brand-mark::before,
+.y2k-theme .y2k-brand-mark::after {
+  display: none;
+}
+.y2k-theme .y2k-brand > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.y2k-theme .y2k-brand-name {
+  color: var(--y2k-title-ink);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 1px #00000040;
+}
+.y2k-theme .y2k-subtitle {
+  margin: 0;
+  color: #ffffffcc;
+}
+.y2k-theme .y2k-topbar-actions .y2k-button {
+  min-height: 34px;
+  padding: 4px 16px;
+  border-color: #ffffff80;
+  background: linear-gradient(180deg, #ffffff66, #ffffff1f 50%, #ffffff33);
+  color: var(--y2k-title-ink);
+  box-shadow: inset 0 1px 0 #ffffffa0;
+}
+.y2k-theme .y2k-meta {
+  margin: 0;
+  padding: 6px 16px;
+  border-top: 0;
+  background: var(--y2k-chrome);
+}
+
+/* Explorer beside the gadgets. */
+.y2k-theme .y2k-workspace {
+  padding: 0;
+}
+.y2k-theme .y2k-workspace > :not(.y2k-account-page, .y2k-notice, .y2k-footer) {
+  margin-inline: 24px;
+}
+.y2k-theme .y2k-workspace > .y2k-states:not([hidden]) {
+  margin-top: 18px;
+}
+.y2k-theme .y2k-account-page {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template-areas:
+    "explorer toolbar"
+    "explorer list"
+    "explorer empty";
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+}
+.y2k-theme .y2k-account-page:has(> .y2k-explorer[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "toolbar"
+    "list"
+    "empty";
+}
+.y2k-theme .y2k-account-page > .y2k-toolbar {
+  grid-area: toolbar;
+  margin: 0;
+  padding: 18px 24px 16px;
+}
+.y2k-theme .y2k-account-page > .y2k-groups {
+  grid-area: list;
+  padding: 0 24px 24px;
+}
+.y2k-theme .y2k-account-page > .y2k-empty-state {
+  grid-area: empty;
+  margin: 0 24px 24px;
+}
+.y2k-theme .y2k-explorer {
+  grid-area: explorer;
+  align-self: stretch;
+  min-width: 0;
+  padding: 16px 10px;
+  border-right: 1px solid var(--y2k-line);
+  background: var(--y2k-pane);
+}
+.y2k-theme .y2k-explorer-title {
+  margin: 0 8px 8px;
+  color: var(--y2k-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.y2k-theme .y2k-folder-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+/* The folders stay under the sticky title bar while the accounts scroll, and
+   scroll on their own when there are more than fit. */
+@media (min-width: 861px) {
+  .y2k-theme .y2k-folder-list {
+    position: sticky;
+    top: var(--y2k-explorer-top);
+    max-height: calc(
+      100vh - var(--y2k-explorer-top) - var(--y2k-taskbar-height) - 16px
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+.y2k-theme .y2k-folder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px 6px 26px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--y2k-ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.y2k-theme .y2k-folder.is-root {
+  padding-left: 10px;
+  font-weight: 700;
+}
+.y2k-theme .y2k-folder::before {
+  content: "";
+  flex: 0 0 18px;
+  height: 14px;
+  border: 1px solid #c58a1a;
+  border-radius: 2px 5px 2px 2px;
+  background: linear-gradient(180deg, #ffe7a0 0%, #fbc94a 55%, #eeab2c 100%);
+  box-shadow: inset 0 1px 0 #ffffffb0;
+}
+.y2k-theme .y2k-folder.is-root::before {
+  border-color: #2c66b8;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #bfe3ff 0%, #6bb0f2 55%, #3d84d6 100%);
+}
+.y2k-theme .y2k-folder-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.y2k-theme .y2k-folder-count {
+  flex: 0 0 auto;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--y2k-raised);
+  color: var(--y2k-muted);
+  font-size: 11px;
+  text-align: center;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-folder:not(:disabled, [aria-pressed="true"]):hover {
+    border-color: var(--y2k-line);
+    background: var(--y2k-raised);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-folder:not(:disabled, [aria-pressed="true"]):active {
+    border-color: var(--y2k-line);
+    background: var(--y2k-raised);
+  }
+}
+.y2k-theme .y2k-folder[aria-pressed="true"] {
+  border-color: #1f5cb8;
+  background: var(--y2k-select);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 #ffffff70;
+}
+.y2k-theme .y2k-folder[aria-pressed="true"] .y2k-folder-count {
+  background: #0000002e;
+  color: #ffffff;
+}
+.y2k-theme
+  .y2k-account-page:has(> .y2k-explorer:not([hidden]))
+  .y2k-toolbar
+  .y2k-service-filter {
+  display: none;
+}
+.y2k-theme .y2k-account-page:has(> .y2k-explorer:not([hidden])) .y2k-toolbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Gadgets. */
+.y2k-theme .y2k-account-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.y2k-theme .y2k-card {
+  border-radius: 12px;
+}
+.y2k-theme .y2k-card .y2k-card-header {
+  margin: -18px -18px 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--y2k-line);
+  border-radius: 12px 12px 0 0;
+  background: var(--y2k-chrome);
+}
+.y2k-theme .y2k-footer {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--y2k-line);
+  background: var(--y2k-chrome);
+}
+
+/* Taskbar. */
+.y2k-theme .y2k-taskbar {
+  position: fixed;
+  z-index: 60;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--y2k-taskbar-height);
+  padding: 6px max(12px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border-top: 1px solid #ffffff59;
+  background: var(--y2k-taskbar);
+  box-shadow: 0 -4px 18px #0000002e;
+}
+.y2k-theme .y2k-task-list {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.y2k-theme .y2k-task {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid #ffffff4d;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff40, #ffffff12 50%, #ffffff1f);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 #ffffff66;
+  cursor: pointer;
+}
+.y2k-theme .y2k-task.is-start {
+  padding-left: 8px;
+  border-color: #2f8f2f;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #8fe28a 0%, #3fae3c 50%, #2a8f2a 100%);
+  text-shadow: 0 1px 1px #00000059;
+}
+.y2k-theme .y2k-task.is-start::before {
+  content: "";
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 28%, #ffffffe0 0 20%, transparent 46%),
+    conic-gradient(#f05a4a 0 25%, #57c14b 0 50%, #f6c13c 0 75%, #3d8ae6 0);
+  box-shadow:
+    inset 0 0 0 2px #ffffff99,
+    0 1px 2px #00000059;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-task:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-task:not(:disabled):active {
+    filter: brightness(1.08);
+  }
+}
+.y2k-theme .y2k-task:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+.y2k-theme .y2k-tray {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+  background: #00000029;
+  color: #ffffff;
+  font: 12px/1.4 var(--y2k-display);
+  box-shadow: inset 0 1px 2px #00000040;
+}
+
+@media (max-width: 860px) {
+  .y2k-theme .y2k-account-page,
+  .y2k-theme .y2k-account-page:has(> .y2k-explorer[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "toolbar"
+      "explorer"
+      "list"
+      "empty";
+  }
+  .y2k-theme .y2k-explorer {
+    padding: 0 16px 12px;
+    border-right: 0;
+    background: transparent;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .y2k-theme .y2k-explorer-title {
+    display: none;
+  }
+  .y2k-theme .y2k-folder-list {
+    display: flex;
+    gap: 6px;
+  }
+  .y2k-theme .y2k-folder,
+  .y2k-theme .y2k-folder.is-root {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 220px;
+    padding: 6px 12px;
+    border-color: var(--y2k-line);
+    background: var(--y2k-panel);
+  }
+  .y2k-theme .y2k-folder.is-root[aria-pressed="true"],
+  .y2k-theme .y2k-folder[aria-pressed="true"] {
+    border-color: #1f5cb8;
+    background: var(--y2k-select);
+  }
+  .y2k-theme .y2k-account-page > .y2k-toolbar {
+    padding: 14px 16px 12px;
+  }
+  .y2k-theme .y2k-account-page > .y2k-groups {
+    padding: 0 16px 18px;
+  }
+  .y2k-theme
+    .y2k-workspace
+    > :not(.y2k-account-page, .y2k-notice, .y2k-footer) {
+    margin-inline: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .y2k-theme .y2k-console {
+    border-radius: 10px;
+  }
+  .y2k-theme .y2k-subtitle,
+  .y2k-theme .y2k-window-controls {
+    display: none;
+  }
+  .y2k-theme .y2k-account-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .y2k-theme .y2k-task {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+  .y2k-theme .y2k-tray {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .y2k-theme .y2k-taskbar {
+    border-top: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .y2k-theme .y2k-folder[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}
+
+/* Compact gadgets keep the title bar, gloss and texture and lose air: the code
+   screen drops its caption (still read out) and shows the next code beside the
+   code. */
+.y2k-theme[data-density="compact"] .y2k-card {
+  padding: 12px;
+}
+.y2k-theme[data-density="compact"] .y2k-card .y2k-card-header {
+  margin: -12px -12px 10px;
+  padding: 8px 12px;
+}
+.y2k-theme[data-density="compact"] .y2k-codes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  padding: 2px 12px;
+}
+.y2k-theme[data-density="compact"] .y2k-otp-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.y2k-theme[data-density="compact"] .y2k-copy-code {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 44px;
+}
+.y2k-theme[data-density="compact"] .y2k-otp-value {
+  font-size: 30px;
+}
+.y2k-theme[data-density="compact"]
+  .y2k-otp-value:is([data-digits="8"], [data-digits="9"], [data-digits="10"]) {
+  font-size: 24px;
+}
+.y2k-theme[data-density="compact"] .y2k-otp-next {
+  width: auto;
+  margin-left: auto;
+}
+.y2k-theme[data-density="compact"] .y2k-code-status {
+  flex-basis: 100%;
+}
+.y2k-theme[data-density="compact"] .y2k-expiry {
+  margin-top: 8px;
+}
+
+/* Copying presses the card, like the built-in view. The card copies from anywhere but
+   its menu and other controls (copyFromCard), so those do not press it. */
+.y2k-theme
+  .y2k-card:active:not(
+    :has(
+      .y2k-account-menu :active,
+      :is(
+        a,
+        input,
+        select,
+        textarea,
+        label,
+        button:not([data-action="copy"], [data-action="next"])
+      ):active
+    )
+  ) {
+  outline: var(--y2k-focus);
+  outline-offset: 3px;
+}
+
+/* The browser's tap highlight is a square over rounded controls; pressing
+   shows the control's own hover look instead (@media (hover: none) twins). */
+.y2k-theme {
+  -webkit-tap-highlight-color: transparent;
+}

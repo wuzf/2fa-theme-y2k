@@ -1,0 +1,826 @@
+.y2k-theme,
+.y2k-theme *,
+.y2k-theme *::before,
+.y2k-theme *::after {
+  box-sizing: border-box;
+}
+.y2k-theme {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 100svh;
+  padding: 48px 32px;
+  background: var(--y2k-canvas);
+  color: var(--y2k-ink);
+  font: 14px/1.6 var(--y2k-font);
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+.y2k-theme[data-texture="true"] {
+  background-image:
+    radial-gradient(ellipse at 0% 0%, #b9d9fa55, transparent 48%),
+    radial-gradient(ellipse at 100% 70%, #f1c3e355, transparent 44%),
+    radial-gradient(#7d8ca52b 0.7px, transparent 0.7px);
+  background-size:
+    auto,
+    auto,
+    7px 7px;
+}
+.y2k-theme [hidden] {
+  display: none !important;
+}
+.y2k-theme :where(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+.y2k-theme :where(button, input, select, textarea) {
+  max-width: 100%;
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+}
+.y2k-theme :where(button) {
+  overflow-wrap: anywhere;
+}
+.y2k-theme :where(button, a, input, select, textarea, summary):focus-visible {
+  outline: var(--y2k-focus);
+  outline-offset: 4px;
+}
+.y2k-theme :where(a) {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.y2k-theme ::selection {
+  background: var(--y2k-green);
+  color: var(--y2k-accent-text);
+}
+.y2k-theme .y2k-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.y2k-theme .y2k-skip-link {
+  position: fixed;
+  z-index: 10010;
+  top: 12px;
+  left: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  transform: translateY(-200%);
+  border: 1px solid var(--y2k-code);
+  background: var(--y2k-panel);
+}
+.y2k-theme .y2k-skip-link:focus {
+  transform: none;
+}
+.y2k-theme .y2k-console {
+  position: relative;
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  border: 1px solid var(--y2k-line);
+  border-radius: 32px;
+  background: var(--y2k-metal);
+  box-shadow:
+    inset 0 0 0 1px var(--y2k-highlight),
+    0 24px 64px var(--y2k-shadow),
+    0 3px 6px var(--y2k-shadow);
+}
+.y2k-theme .y2k-topbar {
+  /* The top bar stays in view while the accounts scroll; above open card menus. */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 30px 32px 0;
+  border-radius: 32px 32px 0 0;
+  background: var(--y2k-metal);
+}
+.y2k-theme .y2k-topbar-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+}
+.y2k-theme .y2k-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 14px;
+}
+.y2k-theme .y2k-brand > div {
+  min-width: 0;
+}
+.y2k-theme .y2k-brand-mark {
+  position: relative;
+  display: grid;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--y2k-line);
+  border-radius: 50%;
+  background: var(--y2k-chrome);
+  color: var(--y2k-code);
+  box-shadow:
+    inset 0 1px 2px var(--y2k-highlight),
+    0 4px 8px var(--y2k-shadow);
+  font: 38px/1 var(--y2k-font);
+}
+.y2k-theme .y2k-brand-name {
+  font: italic 800 38px/1.2 var(--y2k-font);
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 var(--y2k-highlight);
+}
+.y2k-theme .y2k-subtitle {
+  margin-top: 6px;
+  color: var(--y2k-muted);
+  font-size: 12px;
+}
+.y2k-theme .y2k-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--y2k-line);
+  border-bottom: 1px solid var(--y2k-line);
+  color: var(--y2k-muted);
+  font-size: 11px;
+}
+.y2k-theme .y2k-meta > :first-child {
+  color: var(--y2k-code);
+}
+.y2k-theme .y2k-meta > :first-child::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: var(--y2k-green);
+  box-shadow: 0 0 0 3px var(--y2k-green-soft);
+}
+.y2k-theme .y2k-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.y2k-theme .y2k-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 24px;
+  background: var(--y2k-chrome);
+  color: var(--y2k-ink);
+  box-shadow:
+    inset 0 1px 1px var(--y2k-highlight),
+    0 2px 3px var(--y2k-shadow);
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.y2k-theme .y2k-button[aria-expanded="true"] {
+  background: var(--y2k-raised);
+  border-color: var(--y2k-muted);
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-button:not(:disabled):hover {
+    background: var(--y2k-raised);
+    border-color: var(--y2k-muted);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-button:not(:disabled):active {
+    background: var(--y2k-raised);
+    border-color: var(--y2k-muted);
+  }
+}
+.y2k-theme .y2k-button.is-primary {
+  background: var(--y2k-green);
+  border-color: var(--y2k-green);
+  color: var(--y2k-accent-text);
+  font-weight: 700;
+  border-radius: 24px;
+}
+.y2k-theme .y2k-button.is-primary::before {
+  content: "+";
+  font-size: 21px;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-button.is-primary:not(:disabled):hover {
+    filter: brightness(1.1);
+    background: var(--y2k-green);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-button.is-primary:not(:disabled):active {
+    filter: brightness(1.1);
+    background: var(--y2k-green);
+  }
+}
+.y2k-theme .y2k-button.is-quiet {
+  background: var(--y2k-chrome);
+}
+.y2k-theme .y2k-button.is-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 8px;
+  font-size: 22px;
+}
+
+.y2k-theme :where(button):disabled {
+  cursor: not-allowed;
+}
+.y2k-theme :where(.y2k-button, .y2k-feature, .y2k-menu-item):disabled {
+  opacity: 0.6;
+}
+.y2k-theme .y2k-workspace {
+  min-width: 0;
+  padding: 24px 32px;
+}
+
+.y2k-theme .y2k-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 220px) auto;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.y2k-theme .y2k-search {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+  gap: 12px;
+  padding-inline: 18px 4px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 24px;
+  background: var(--y2k-panel);
+  box-shadow:
+    inset 0 2px 4px var(--y2k-shadow),
+    0 1px 0 var(--y2k-highlight);
+}
+.y2k-theme .y2k-search::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border: 1.5px solid var(--y2k-muted);
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 -3px var(--y2k-muted);
+}
+.y2k-theme .y2k-search:focus-within {
+  outline: var(--y2k-focus);
+  outline-offset: 3px;
+}
+.y2k-theme .y2k-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.y2k-theme input::placeholder {
+  color: var(--y2k-muted);
+  opacity: 1;
+}
+.y2k-theme .y2k-toolbar-controls,
+.y2k-theme .y2k-display-disclosure {
+  display: contents;
+}
+.y2k-theme .y2k-select-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--y2k-muted);
+  font-size: 12px;
+}
+.y2k-theme .y2k-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--y2k-line);
+  background: var(--y2k-panel);
+  color: var(--y2k-ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+.y2k-theme [data-action="display"] {
+  min-height: 48px;
+}
+.y2k-theme .y2k-display-panel {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 18px;
+  background: var(--y2k-panel);
+}
+.y2k-theme .y2k-section-description {
+  grid-column: 1/-1;
+  color: var(--y2k-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.y2k-theme .y2k-group + .y2k-group {
+  margin-top: 26px;
+}
+.y2k-theme .y2k-group-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--y2k-muted);
+  overflow-wrap: anywhere;
+}
+.y2k-theme .y2k-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--y2k-line);
+}
+.y2k-theme .y2k-account-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.y2k-theme .y2k-card {
+  position: relative;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 22px;
+  background: var(--y2k-metal);
+  box-shadow:
+    inset 0 0 0 1px var(--y2k-highlight),
+    0 4px 8px var(--y2k-shadow);
+  transition: border-color 150ms;
+}
+.y2k-theme .y2k-card::before {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 15px;
+  width: 22px;
+  height: 5px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--y2k-line) 0 2px,
+    transparent 2px 4px
+  );
+  pointer-events: none;
+}
+/* Only a mouse lights the card, and only where a click copies the current code:
+   not on the menu (the card flashed when it was opened) or another button such as
+   "next", which copies the next code. Touch keeps the hover after a tap. */
+@media (hover: hover) {
+  .y2k-theme
+    .y2k-card:hover:not(:has(.y2k-account-menu:hover)):not(
+      :has(button:not([data-action="copy"]):hover)
+    ) {
+    border-color: var(--y2k-muted);
+  }
+}
+/* The code copies the same as the rest of the card, which is already lit, so it
+   adds no highlight of its own. */
+@media (hover: hover) {
+  .y2k-theme .y2k-card .y2k-copy-code:not(:disabled):hover {
+    background: transparent;
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-card .y2k-copy-code:not(:disabled):active {
+    background: transparent;
+  }
+}
+.y2k-theme .y2k-card[data-menu-open="true"] {
+  z-index: 30;
+}
+.y2k-theme .y2k-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+.y2k-theme .y2k-service-mark {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--y2k-line);
+  border-radius: 13px;
+  background: var(--y2k-chrome);
+  color: var(--y2k-code);
+  box-shadow: inset 0 1px 2px var(--y2k-highlight);
+  font-size: 19px;
+  font-weight: 700;
+}
+.y2k-theme .y2k-service-mark[data-hue="1"] {
+  color: var(--y2k-green);
+}
+.y2k-theme .y2k-service-mark[data-hue="2"] {
+  color: var(--y2k-red);
+}
+.y2k-theme .y2k-service-mark[data-hue="3"] {
+  color: var(--y2k-ink);
+}
+.y2k-theme .y2k-account-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.y2k-theme .y2k-account-name {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.y2k-theme .y2k-account-address {
+  margin-top: 4px;
+  color: var(--y2k-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.y2k-theme .y2k-account-menu {
+  position: relative;
+  flex: 0 0 44px;
+  margin-right: -10px;
+}
+.y2k-theme .y2k-account-menu > .y2k-button {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--y2k-muted);
+}
+.y2k-theme .y2k-menu-popover {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 220px;
+  max-width: calc(100vw - 48px);
+  padding: 6px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 16px;
+  background: var(--y2k-panel);
+  box-shadow: 0 12px 32px var(--y2k-shadow);
+}
+.y2k-theme .y2k-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-menu-item:not(:disabled):hover {
+    background: var(--y2k-raised);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-menu-item:not(:disabled):active {
+    background: var(--y2k-raised);
+  }
+}
+.y2k-theme .y2k-menu-item.is-danger {
+  color: var(--y2k-red);
+}
+.y2k-theme .y2k-codes {
+  min-width: 0;
+  padding: 13px 14px 4px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 14px;
+  background: var(--y2k-screen);
+  box-shadow:
+    inset 0 2px 5px var(--y2k-shadow),
+    0 1px 0 var(--y2k-highlight);
+}
+.y2k-theme .y2k-otp-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2px;
+  color: var(--y2k-muted);
+  font-size: 10px;
+}
+.y2k-theme .y2k-badge {
+  font-size: 9px;
+}
+.y2k-theme .y2k-copy-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--y2k-code);
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-copy-code:not(:disabled):hover {
+    background: var(--y2k-green-soft);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-copy-code:not(:disabled):active {
+    background: var(--y2k-green-soft);
+  }
+}
+.y2k-theme .y2k-copy-code:disabled {
+  color: var(--y2k-muted);
+}
+.y2k-theme .y2k-otp-value {
+  display: inline-block;
+  font: 700 36px/1.3 var(--y2k-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.y2k-theme .y2k-otp-value[data-digits="8"] {
+  font-size: 28px;
+  letter-spacing: 0;
+}
+.y2k-theme .y2k-otp-value[data-digits="9"],
+.y2k-theme .y2k-otp-value[data-digits="10"] {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.y2k-theme .y2k-copy-symbol {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid var(--y2k-line);
+  border-radius: 50%;
+  background: var(--y2k-panel);
+  color: var(--y2k-code);
+  font-size: 18px;
+}
+.y2k-theme .y2k-otp-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--y2k-muted);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .y2k-theme .y2k-otp-next:not(:disabled):hover {
+    background: var(--y2k-green-soft);
+    color: var(--y2k-green);
+  }
+}
+@media (hover: none) {
+  .y2k-theme .y2k-otp-next:not(:disabled):active {
+    background: var(--y2k-green-soft);
+    color: var(--y2k-green);
+  }
+}
+.y2k-theme .y2k-next-value {
+  color: var(--y2k-ink);
+  font: 14px var(--y2k-display);
+  letter-spacing: 0.04em;
+}
+.y2k-theme .y2k-code-status,
+.y2k-theme .y2k-hotp-label {
+  color: var(--y2k-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.y2k-theme .y2k-code-status {
+  display: block;
+}
+.y2k-theme .y2k-hotp-label {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--y2k-line);
+}
+.y2k-theme .y2k-expiry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 13px;
+  padding-right: 32px;
+}
+.y2k-theme .y2k-expiry-label {
+  display: flex;
+  order: 1;
+  flex: 0 0 auto;
+  gap: 8px;
+  color: var(--y2k-muted);
+  font-size: 11px;
+}
+.y2k-theme .y2k-expiry-label strong {
+  min-width: 4ch;
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.y2k-theme .y2k-card[data-type="TOTP"] .y2k-expiry-label > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.y2k-theme .y2k-progress {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--y2k-track);
+  box-shadow: inset 0 1px 2px var(--y2k-shadow);
+}
+.y2k-theme .y2k-progress-fill {
+  display: block;
+  width: var(--y2k-progress, 0%);
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--y2k-green);
+}
+.y2k-theme .y2k-expiry[data-expiring="true"] .y2k-progress-fill {
+  background: var(--y2k-amber);
+}
+.y2k-theme .y2k-expiry[data-expiring="true"] .y2k-expiry-label strong {
+  color: var(--y2k-amber);
+}
+.y2k-theme .y2k-empty-state {
+  padding: 56px 20px;
+  border: 1px solid var(--y2k-line);
+  background: var(--y2k-panel);
+  text-align: center;
+}
+.y2k-theme .y2k-empty-state h3 {
+  font-size: 20px;
+}
+.y2k-theme .y2k-empty-state p {
+  max-width: 44ch;
+  margin: 12px auto 24px;
+  color: var(--y2k-muted);
+}
+.y2k-theme .y2k-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--y2k-line);
+  color: var(--y2k-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.y2k-theme .y2k-footer > :first-child {
+  font-weight: 700;
+  color: var(--y2k-code);
+}
+.y2k-theme .y2k-footer > a {
+  margin-left: auto;
+}
+.y2k-theme .y2k-footer > span:empty {
+  display: none;
+}
+.y2k-theme .y2k-license {
+  margin-block: 14px 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--y2k-line);
+  border-radius: 12px;
+  background: var(--y2k-panel);
+  box-shadow: inset 0 0 0 1px var(--y2k-highlight);
+  color: var(--y2k-muted);
+  font-size: 12px;
+}
+.y2k-theme .y2k-license-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.y2k-theme .y2k-license-title {
+  margin: 0;
+  color: var(--y2k-code);
+  font-family: var(--y2k-display);
+  font-size: 14px;
+}
+.y2k-theme .y2k-license-text {
+  max-height: 360px;
+  margin: 0;
+  overflow: auto;
+  font: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A single orbital emblem gives the chrome shell its millennium identity. */
+.y2k-theme .y2k-brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 19px -10px;
+  border: 2px solid var(--y2k-pink);
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+.y2k-theme .y2k-topbar-actions .y2k-button::before {
+  content: "✧";
+  color: var(--y2k-pink);
+  font-size: 18px;
+}
+.y2k-theme .y2k-empty-state {
+  border-radius: 22px;
+}
+.y2k-theme .y2k-copy-code {
+  border-radius: 8px;
+}
+.y2k-theme .y2k-otp-next {
+  width: 100%;
+  border-radius: 6px;
+}
+.y2k-theme .y2k-copy-code:not(:disabled):active .y2k-copy-symbol {
+  transform: scale(0.92);
+  background: var(--y2k-green-soft);
+}
+.y2k-theme .y2k-button.is-icon {
+  box-shadow: none;
+}
+.y2k-theme .y2k-hotp-label {
+  border-radius: 5px;
+}
+
+/* The accessible theme clear action replaces the browser search glyph. */
+.y2k-theme .y2k-search input[type="search"]::-webkit-search-cancel-button,
+.y2k-theme .y2k-search input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.y2k-theme .y2k-service-mark.has-icon {
+  overflow: hidden;
+}
+.y2k-theme .y2k-service-mark > img {
+  display: block;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+/* Tapping a card or its menu must not flash the browser's tap highlight over the card. */
+.y2k-theme .y2k-card {
+  -webkit-tap-highlight-color: transparent;
+}

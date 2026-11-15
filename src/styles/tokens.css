@@ -1,0 +1,93 @@
+.y2k-theme {
+  color-scheme: light;
+  --y2k-canvas: #e8eaf2;
+  --y2k-panel: #f8f9fd;
+  --y2k-raised: #edf0f9;
+  --y2k-ink: #292b43;
+  --y2k-muted: #626780;
+  --y2k-line: #b9c1d6;
+  --y2k-track: #c8d5e8;
+  --y2k-green: #255ec2;
+  --y2k-green-soft: #dceaff;
+  --y2k-green-fill: #8bc8ff;
+  --y2k-accent-text: #ffffff;
+  --y2k-code: #234f94;
+  --y2k-red: #a52e76;
+  --y2k-amber: #805012;
+  --y2k-amber-soft: #fff1d8;
+  --y2k-metal: linear-gradient(
+    165deg,
+    #ffffff 0%,
+    #f8f9fd 34%,
+    #e0e4ef 76%,
+    #f6f7fc 100%
+  );
+  --y2k-chrome: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e6e9f3 48%,
+    #ccd2e1 50%,
+    #f5f6fb 100%
+  );
+  --y2k-screen: linear-gradient(125deg, #e2edf8, #edf5fb 54%, #d7e8f5);
+  --y2k-highlight: #ffffff;
+  --y2k-shadow: #55618725;
+  --y2k-pink: #a52e76;
+  --y2k-font:
+    "Trebuchet MS", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --y2k-display: "Consolas", "SFMono-Regular", "Liberation Mono", monospace;
+  --y2k-focus: 3px solid var(--y2k-green);
+}
+.y2k-theme[data-color-scheme="dark"] {
+  color-scheme: dark;
+  --y2k-canvas: #171824;
+  --y2k-panel: #252839;
+  --y2k-raised: #30354b;
+  --y2k-ink: #f1f3ff;
+  --y2k-muted: #b2b9d0;
+  --y2k-line: #555e7c;
+  --y2k-track: #34485f;
+  --y2k-green: #9ccfff;
+  --y2k-green-soft: #304562;
+  --y2k-accent-text: #17243f;
+  --y2k-code: #b5e3ff;
+  --y2k-red: #ffacd9;
+  --y2k-amber: #ffd091;
+  --y2k-amber-soft: #453624;
+  --y2k-metal: linear-gradient(
+    150deg,
+    #393e54 0%,
+    #292d40 38%,
+    #202334 78%,
+    #30354b 100%
+  );
+  --y2k-chrome: linear-gradient(
+    180deg,
+    #525c78 0%,
+    #353c54 48%,
+    #262c42 50%,
+    #424b68 100%
+  );
+  --y2k-screen: linear-gradient(125deg, #152637, #20384a 54%, #1b2c40);
+  --y2k-highlight: #ffffff24;
+  --y2k-shadow: #00000045;
+  --y2k-pink: #ffacd9;
+}
+.y2k-theme[data-accent="pink"] {
+  --y2k-green: #a52e76;
+  --y2k-green-soft: #f7e0ef;
+  --y2k-green-fill: #efb0d6;
+  --y2k-code: #873566;
+  --y2k-screen: linear-gradient(125deg, #f1dfed, #fcf0f8 54%, #f2ddec);
+}
+.y2k-theme[data-color-scheme="dark"][data-accent="pink"] {
+  --y2k-green: #ffacd9;
+  --y2k-green-soft: #50354e;
+  --y2k-code: #ffd0eb;
+  --y2k-screen: linear-gradient(125deg, #321d34, #44283f 54%, #342137);
+}
+.y2k-theme[data-gloss="false"] {
+  --y2k-metal: var(--y2k-panel);
+  --y2k-chrome: var(--y2k-raised);
+  --y2k-screen: var(--y2k-green-soft);
+}
